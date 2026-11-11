@@ -1,6 +1,7 @@
 return {
   "marko-cerovac/material.nvim",
   lazy = false,
+  enabled = false,
   priority = 1000,
   config = function()
     -- Set the style to 'darker' BEFORE loading the colorscheme
