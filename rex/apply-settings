@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+# Applies the Rex app settings that can't live in init.lua yet. The app keeps
+# them in macOS preferences, and rex.set only supports resume rules for now.
+#
+# Needs Rex to be open, with Settings > General > Remote Control turned on.
+# Safe to run again. If several Rex apps are connected, choose one with
+# REX_CLIENT=<label> (see `rex client ls`).
+
+set -euo pipefail
+
+REX_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+THEME="Tokyo Night (kitty)"
+
+setting() {
+    rex do "client.setting.$1" value="$2"
+}
+
+# Checks that Rex accepts actions, before anything else is changed
+setting interface.appearance.scheme dark
+
+# Selects the theme, importing it only when Rex doesn't have it yet
+if ! setting themes.dark.palette "$THEME" 2>/dev/null; then
+    rex do client.theme.import path="$REX_DIR/themes/$THEME"
+fi
+setting interface.appearance.tint true
+setting terminal.colors.bold_bright always
+
+# Font
+setting terminal.typography.font "VictorMono Nerd Font Mono"
+setting terminal.typography.style Regular
+setting terminal.typography.size 17
+# Rex adds this to the default height, so 80 is the same as 180% in kitty
+setting terminal.typography.line_height 80
+
+# Cursor
+setting terminal.cursor.blink off
+
+# Padding
+setting interface.pane_padding.horizontal 3
+setting interface.pane_padding.vertical 3
+
+echo "Rex settings applied"

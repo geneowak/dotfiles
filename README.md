@@ -18,6 +18,16 @@
    brew install ripgrep
    ```
 
+## Rex setup
+
+`install` links `rex/` to `~/.config/rex`, which holds the keybindings (`init.lua`).
+The font, theme, cursor and padding are saved by the Rex app itself, so apply them
+separately. Open Rex, turn on Remote Control in Settings > General, then run:
+
+```
+./rex/apply-settings
+```
+
 ## Credits
 
 Credit to [Jess Archer](https://github.com/jessarcher) and [her laracasts course](https://laracasts.com/series/neovim-as-a-php-ide) that helped me get started with neovim.
